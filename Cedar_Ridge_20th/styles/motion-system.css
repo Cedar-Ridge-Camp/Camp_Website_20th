@@ -1,0 +1,227 @@
+/* Cedar Ridge Motion System */
+/* GPU-optimized transforms and timing for 60fps performance */
+
+:root {
+  /* Motion Timing Functions - Natural easing curves */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Motion Durations - Performance optimized */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-entrance: 400ms;
+  
+  /* Motion Distances - Subtle movements */
+  --translate-sm: 4px;
+  --translate-md: 8px;
+  --translate-lg: 12px;
+  --scale-hover: 1.02;
+  --scale-press: 0.98;
+}
+
+/* Base Motion Classes - GPU Optimized */
+.motion-base {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0); /* Force GPU layer */
+}
+
+/* Scroll Reveal Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--translate-lg)) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(var(--translate-lg)) translateZ(0);
+  transition: opacity var(--duration-entrance) var(--ease-out),
+              transform var(--duration-entrance) var(--ease-out);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) translateZ(0);
+}
+
+/* Enhanced Button Interactions */
+.btn-motion {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0); /* GPU layer */
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.btn-motion::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-motion:hover {
+  transform: translateY(-2px) translateZ(0);
+  box-shadow: 0 8px 25px -5px rgba(14, 16, 18, 0.15),
+              0 10px 20px -5px rgba(14, 16, 18, 0.1);
+}
+
+.btn-motion:hover::before {
+  opacity: 1;
+}
+
+.btn-motion:active {
+  transform: translateY(-1px) translateZ(0);
+  transition-duration: var(--duration-fast);
+}
+
+/* Card Hover Parallax - Constrained to 4px */
+.card-parallax {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.card-parallax .card-bg {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--duration-normal) var(--ease-out);
+  will-change: transform;
+}
+
+.card-parallax:hover .card-bg {
+  transform: scale(1.05) translateZ(0);
+}
+
+/* Timeline Stepper Animation */
+.timeline-step {
+  opacity: 0;
+  transform: translateX(-20px) translateZ(0);
+  transition: opacity var(--duration-entrance) var(--ease-out),
+              transform var(--duration-entrance) var(--ease-out);
+}
+
+.timeline-step.is-visible {
+  opacity: 1;
+  transform: translateX(0) translateZ(0);
+}
+
+.timeline-step:nth-child(1) { transition-delay: 0ms; }
+.timeline-step:nth-child(2) { transition-delay: 100ms; }
+.timeline-step:nth-child(3) { transition-delay: 200ms; }
+.timeline-step:nth-child(4) { transition-delay: 300ms; }
+.timeline-step:nth-child(5) { transition-delay: 400ms; }
+
+/* Page Transition Helpers */
+.page-enter {
+  opacity: 0;
+  transform: scale(0.95) translateZ(0);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: scale(1) translateZ(0);
+  transition: opacity var(--duration-entrance) var(--ease-out),
+              transform var(--duration-entrance) var(--ease-out);
+}
+
+.page-exit {
+  opacity: 1;
+  transform: scale(1) translateZ(0);
+}
+
+.page-exit-active {
+  opacity: 0;
+  transform: scale(1.05) translateZ(0);
+  transition: opacity var(--duration-normal) var(--ease-in),
+              transform var(--duration-normal) var(--ease-in);
+}
+
+/* Gallery Optimizations */
+.gallery-item {
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.gallery-item:hover {
+  transform: scale(1.02) translateZ(0);
+}
+
+/* Accessibility - Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-entrance: 0ms;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .timeline-step {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Performance Optimizations */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* Prevent layout shifts during animations */
+.motion-container {
+  contain: layout style paint;
+}
+
+/* Focus states that respect motion preferences */
+.focus-motion:focus-visible {
+  outline: 2px solid var(--cr-copper);
+  outline-offset: 2px;
+  transition: outline-offset var(--duration-fast) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-motion:focus-visible {
+    transition: none;
+  }
+}

@@ -1,0 +1,407 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Import Cedar Ridge design system */
+@import '../styles/brand-system.css';
+@import '../styles/motion-system.css';
+@import '../styles/accessibility.css';
+
+/* Font loading with fallbacks */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* Base layer optimizations */
+@layer base {
+  /* Improved font rendering */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern' 1;
+    font-variant-ligatures: common-ligatures;
+  }
+  
+  /* Consistent box-sizing */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  /* Remove default margins and improve consistency */
+  * {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+  }
+  
+  /* Body defaults */
+  body {
+    font-family: var(--font-body);
+    color: var(--cr-ink);
+    background-color: white;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Heading defaults with proper hierarchy */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--cr-forest);
+    text-wrap: balance;
+  }
+  
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl lg:text-5xl; }
+  h3 { @apply text-2xl md:text-3xl lg:text-4xl; }
+  h4 { @apply text-xl md:text-2xl lg:text-3xl; }
+  h5 { @apply text-lg md:text-xl lg:text-2xl; }
+  h6 { @apply text-base md:text-lg lg:text-xl; }
+  
+  /* Paragraph spacing */
+  p {
+    text-wrap: pretty;
+    max-width: 65ch;
+  }
+  
+  p + p {
+    margin-top: 1rem;
+  }
+  
+  /* Link defaults */
+  a {
+    color: var(--cr-forest);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  
+  a:hover {
+    color: var(--cr-copper);
+  }
+  
+  /* List styling */
+  ul, ol {
+    margin-left: 1.5rem;
+  }
+  
+  li {
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Image defaults */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  /* Button reset */
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  
+  /* Form elements */
+  input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+  }
+  
+  /* Focus outline for keyboard navigation */
+  :focus {
+    outline: none;
+  }
+  
+  :focus-visible {
+    outline: 2px solid var(--cr-copper);
+    outline-offset: 2px;
+  }
+  
+  /* Scrollbar styling for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--cr-sand);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--cr-forest);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--cr-copper);
+  }
+}
+
+/* Component layer for reusable patterns */
+@layer components {
+  /* Container utility */
+  .container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Content container for readable text */
+  .content-container {
+    @apply mx-auto max-w-4xl;
+  }
+  
+  /* Prose styling for MDX content */
+  .prose {
+    @apply max-w-none;
+  }
+  
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    @apply font-heading text-cr-forest;
+  }
+  
+  .prose a {
+    @apply text-cr-forest hover:text-cr-copper underline decoration-cr-copper/30 hover:decoration-cr-copper transition-colors;
+  }
+  
+  .prose code {
+    @apply bg-cr-sand px-1 py-0.5 rounded text-sm font-mono text-cr-ink;
+  }
+  
+  .prose blockquote {
+    @apply border-l-4 border-cr-copper pl-4 italic text-cr-ink/80;
+  }
+  
+  /* Button components */
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+  
+  .btn-md {
+    @apply px-4 py-2 text-base;
+  }
+  
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+  
+  /* Card components */
+  .card-hover {
+    @apply hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .card-interactive {
+    @apply card card-hover cursor-pointer focus:outline-none focus:ring-2 focus:ring-cr-copper;
+  }
+  
+  /* Section spacing */
+  .section {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+  
+  .section-sm {
+    @apply py-8 md:py-12 lg:py-16;
+  }
+  
+  .section-lg {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+  
+  /* Hero section */
+  .hero {
+    @apply relative min-h-screen flex items-center justify-center text-center;
+  }
+  
+  .hero-sm {
+    @apply relative min-h-[50vh] flex items-center justify-center text-center;
+  }
+  
+  /* Grid utilities */
+  .grid-auto-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  
+  .grid-auto-fill {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  
+  /* Loading states */
+  .loading-skeleton {
+    @apply bg-cr-sand animate-pulse rounded;
+  }
+  
+  /* Error states */
+  .error-message {
+    @apply text-cr-error bg-red-50 border border-red-200 rounded-md p-3 text-sm;
+  }
+  
+  /* Success states */
+  .success-message {
+    @apply text-cr-success bg-green-50 border border-green-200 rounded-md p-3 text-sm;
+  }
+}
+
+/* Utility layer for helper classes */
+@layer utilities {
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  
+  /* Performance utilities */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+  
+  .contain-layout {
+    contain: layout;
+  }
+  
+  .contain-style {
+    contain: style;
+  }
+  
+  .contain-paint {
+    contain: paint;
+  }
+  
+  /* Accessibility utilities */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  .not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  
+  /* Motion utilities */
+  .motion-safe {
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: all;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+  }
+  
+  .motion-reduce {
+    @media (prefers-reduced-motion: reduce) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  
+  /* Responsive utilities */
+  .aspect-ratio-16-9 {
+    aspect-ratio: 16 / 9;
+  }
+  
+  .aspect-ratio-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+  
+  .aspect-ratio-1-1 {
+    aspect-ratio: 1 / 1;
+  }
+  
+  /* Debug utilities (development only) */
+  .debug-red { @apply border border-red-500 bg-red-100; }
+  .debug-blue { @apply border border-blue-500 bg-blue-100; }
+  .debug-green { @apply border border-green-500 bg-green-100; }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+  
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
+  
+  abbr[title]:after {
+    content: " (" attr(title) ")";
+  }
+  
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+  
+  thead {
+    display: table-header-group;
+  }
+  
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+  
+  img {
+    max-width: 100% !important;
+  }
+  
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}

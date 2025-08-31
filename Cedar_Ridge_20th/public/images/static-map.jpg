@@ -1,0 +1,40 @@
+# Placeholder for static map image
+# In a real implementation, this would be a JPEG image showing:
+# 
+# CEDAR RIDGE LOCATION MAP
+# A static map image (approx 800x600px) containing:
+#
+# 1. Overview map showing:
+#    - Cedar Ridge location marked with a pin
+#    - Major highways and roads
+#    - Nearby towns and landmarks
+#    - Distance markers
+#
+# 2. Detailed area map showing:
+#    - Local roads and turns
+#    - The red barn landmark
+#    - General store
+#    - Camp entrance
+#    - Parking areas
+#
+# 3. Emergency information overlay:
+#    - GPS coordinates: 45.4215, -75.6972
+#    - Address: 123 Cedar Ridge Road
+#    - Emergency phone: (555) 911-HELP
+#    - Nearest hospital location
+#
+# 4. Visual landmarks:
+#    - Red barn (key landmark)
+#    - General store
+#    - Cedar Ridge wooden sign
+#    - Flagpole and main lodge
+#
+# The image should be optimized for:
+# - Fast loading on slow connections
+# - Clear visibility on mobile devices
+# - Offline availability via service worker
+# - Printable quality for backup directions
+#
+# File size target: Under 200KB for quick download
+# Format: Progressive JPEG for better perceived performance
+# Dimensions: 800x600 pixels (4:3 aspect ratio)

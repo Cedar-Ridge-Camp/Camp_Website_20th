@@ -1,0 +1,59 @@
+# Wrangler configuration for Cedar Ridge Cloudflare Pages
+# Configures D1 database bindings and environment variables
+
+name = "cedar-ridge-20th"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Pages configuration
+pages_build_output_dir = "out"
+
+# D1 Database bindings
+[env.production.d1_databases]
+binding = "DB"
+database_name = "cedar-ridge-forms"
+database_id = "your-d1-database-id-here"
+
+[env.preview.d1_databases]
+binding = "DB"
+database_name = "cedar-ridge-forms-preview"
+database_id = "your-preview-d1-database-id-here"
+
+# Environment variables (set these in Cloudflare Pages dashboard)
+[env.production.vars]
+CONTACT_EMAIL = "info@cedarridge.com"
+BACKUP_EMAIL = "admin@cedarridge.com"
+
+[env.preview.vars]
+CONTACT_EMAIL = "test@cedarridge.com"
+BACKUP_EMAIL = "admin@cedarridge.com"
+
+# Secrets (set these using wrangler secret put commands)
+# wrangler secret put RESEND_API_KEY --env production
+# wrangler secret put TURNSTILE_SECRET --env production
+# wrangler secret put RESEND_API_KEY --env preview  
+# wrangler secret put TURNSTILE_SECRET --env preview
+
+# Build configuration
+[build]
+command = "npm run build"
+cwd = "."
+
+# Development settings
+[dev]
+port = 8788
+local_protocol = "http"
+upstream_protocol = "https"
+
+# Analytics (optional)
+[analytics]
+enabled = true
+
+# Compatibility settings for Pages Functions
+[compatibility]
+date = "2024-01-01"
+flags = ["nodejs_compat"]
+
+# Rate limiting (optional)
+[rate_limiting]
+enabled = true
